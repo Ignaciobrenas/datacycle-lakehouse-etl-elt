@@ -12,7 +12,7 @@ Documento consolidado de trazabilidad del uso de Inteligencia Artificial para la
 - **Objetivo:** Analizar en profundidad el PDF de la práctica, perfilar el dataset real (`lakehouse_data.zip`) y diseñar un plan reproducible con `AGENTS.md`, documentación de capas/prompts e issues ordenados.
 - **Salidas y hallazgos verificados:**
   - Contraste del enunciado con la guía técnica del PDF y con los ficheros reales (`clientes.json`, `ventas.csv`, `logs.txt`).
-  - Cifras golden obtenidas directamente del dataset: `5.000` clientes, `50.000` ventas (`1.020` huérfanas = `2,04 %`, `48.980` válidas), `100.000` logs (`20.076` `ERROR`, `7.339` usuarios inexistentes, `25.945` trazas a descartar), ingresos válidos totales `12.449.274`, y detección del empate a `11` `[WARN]` entre 5 usuarios válidos.
+  - Cifras golden obtenidas directamente del dataset: `5.000` clientes, `50.000` ventas (`1.020` huérfanas = `2,04 %`, `48.980` válidas), `100.000` logs (`20.076` `ERROR`, `7.339` usuarios inexistentes, `25.945` trazas a descartar), ingresos válidos totales `12.449.274`, y detección del empate a `11` `[WARN]` entre 6 usuarios válidos (`511, 1389, 2055, 3000, 4515, 5084`).
 
 ### Prompt 002 · Creación del repositorio, `AGENTS.md`, scaffold e issues ordenados
 - **Herramienta y modelo:** Google Antigravity CLI (`Gemini 4 Neon`)

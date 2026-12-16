@@ -25,8 +25,8 @@ Este documento registra las decisiones de diseño adoptadas al iniciar el reposi
 - **Decisión:** se guarda `data_lab/raw/lakehouse_data.zip` junto con su checksum `lakehouse_data.sha256` (`6eae58c074f3518dc41e75a48f59190a8dfea3973a89e97d58ebc7ea9a92e261`) y se implementa `scripts/verify_bronze.py` (Issue `#1`) como paso idempotente de verificación y extracción. Si el profesor entrega posteriormente un script generador, podrá acoplarse en el bloque 1 del script consolidado (`submission/lakehouse_lab.py`).
 
 ### D2 · Desempate determinista en Top 5 usuarios con más `[WARN]`
-- **Situación:** el perfilado real de `logs.txt` muestra que, entre usuarios válidos, el usuario `1989` acumula `12` avisos `[WARN]`, pero **5 usuarios empatan en el segundo puesto con `11` avisos** (`511`, `1389`, `2055`, `3000`, `4515`). Sin desempate explícito, el Top 5 dependería del orden interno de hashing/ordenación.
-- **Decisión:** ordenar deterministamente por `warn_count DESC, id_cliente ASC` (entrando `1989, 511, 1389, 2055, 3000` y dejando constancia explícita del empate con `4515` en `docs/layers/gold.md` y en el informe).
+- **Situación:** el perfilado real de `logs.txt` muestra que, entre usuarios válidos, el usuario `1989` acumula `12` avisos `[WARN]`, pero **6 usuarios empatan en el segundo puesto con `11` avisos** (`511`, `1389`, `2055`, `3000`, `4515`, `5084`). Sin desempate explícito, el Top 5 dependería del orden interno de hashing/ordenación.
+- **Decisión:** ordenar deterministamente por `warn_count DESC, id_cliente ASC` (entrando `1989, 511, 1389, 2055, 3000` y dejando constancia explícita del empate con `4515` y `5084` en `docs/layers/gold.md` y en el informe).
 
 ### D3 · Universo de usuarios para la métrica Top 5 `[WARN]`
 - **Decisión:** calcularla exclusivamente sobre `data_lab/silver/clean_logs.csv` (usuarios existentes en `clean_customers.csv` y sin `[ERROR]`), respetando la regla de que Gold consume únicamente de Silver.

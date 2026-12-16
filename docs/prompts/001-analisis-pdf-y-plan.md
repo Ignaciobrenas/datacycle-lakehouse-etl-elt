@@ -20,12 +20,13 @@ Leer el enunciado oficial en PDF (*Activity 1 · Unidad 3: Building a Data Lakeh
   - `clientes.json`: `5.000` registros (`100..5099`), sin nulos ni duplicados.
   - `ventas.csv`: `50.000` registros, `1.020` ventas huérfanas (`2,04 %`), `48.980` válidas.
   - `logs.txt`: `100.000` líneas (`59.934` INFO, `20.076` ERROR, `19.990` WARN), `7.339` usuarios inexistentes (`1.470` coinciden con ERROR), `25.945` trazas eliminadas.
-  - Gold: `4.999` clientes con ventas, `12.449.274` ingresos totales, empate de 5 usuarios con `11` `[WARN]` tras `1989` (`12`).
+  - Gold: `4.999` clientes con ventas (`id_cliente=230` sin compras), `12.449.274` ingresos totales, empate a `11` `[WARN]` tras `1989` (`12`) *(inicialmente contado como 5 usuarios en el resumen del plan y corregido a 6 tras auditoría automatizada: `511, 1389, 2055, 3000, 4515, 5084`)*.
 - Detección de incoherencias en la guía técnica del PDF (`clients.json`/`sales.csv`/`bronze_clientes`/`gold_elt_report.csv` vs. enunciado) y ausencia del script generador del profesor.
 - Propuesta de estructura de repositorio, `AGENTS.md`, política de prompts y lista ordenada de issues.
 
 ## 4. Revisión crítica (qué se aceptó, qué se ajustó o rechazó)
 - **Aceptado:** todas las cifras verificadas sobre el ZIP, las decisiones técnicas D1–D8 y el enfoque de cuarentena explícita + equivalencia estricta ETL ≡ ELT.
+- **Ajustado en auditoría posterior:** al verificar programáticamente las cifras golden se detectó que eran **6** los usuarios válidos empatados con `11` `[WARN]` (faltaba incluir `5084`), corrigiéndose en `AGENTS.md`, `PLAN.md`, `docs/decisions.md` y el Issue `#5`.
 - **Ajustado en el Prompt 002:** se alineó la estructura (`data_lab/`, `src/`, `docs/ai_usage.md`, `PLAN.md`) y las etiquetas con el repositorio previo del perfil de data (`Ignaciobrenas/datacycle-mini-lakehouse`), consolidando las tareas en 12 issues sin redundancias con el scaffold inicial.
 
 ## 5. Verificación realizada

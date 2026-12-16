@@ -2,9 +2,9 @@
 
 Esta carpeta contiene la documentación técnica completa de cada capa del Data Lakehouse:
 
-- [bronze.md](bronze.md) *(Issue `#2`)* — Datos crudos inmutables, formatos, perfilado forense de calidad y anomalías detectadas.
-- [silver.md](silver.md) *(Issue `#4`)* — Limpieza, normalización de tipos, integridad referencial, cuarentenas y enriquecimiento transaccional.
-- [gold.md](gold.md) *(Issue `#5`)* — Entregables analíticos de negocio (Fase 3) y resultados consolidados ETL/ELT.
+- `docs/layers/bronze.md` *(pendiente — Issue `#2`)* — Datos crudos inmutables, formatos, perfilado forense de calidad y anomalías detectadas.
+- `docs/layers/silver.md` *(pendiente — Issue `#4`)* — Limpieza, normalización de tipos, integridad referencial, cuarentenas y enriquecimiento transaccional.
+- `docs/layers/gold.md` *(pendiente — Issue `#5`)* — Entregables analíticos de negocio (Fase 3) y resultados consolidados ETL/ELT.
 
 ---
 

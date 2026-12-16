@@ -23,11 +23,11 @@ Checksums SHA-256 verificados en el scaffold inicial:
   - Usuarios inexistentes en maestro: `7.339` (de los cuales `1.470` también son `[ERROR]`).
   - Total trazas descartadas (`ERROR` ∪ usuario inexistente): **`25.945`** (`20.076` ERROR + `5.869` huérfanos no-ERROR) → `74.055` logs válidos.
 - **Métricas Gold esperadas (golden):**
-  - Clientes con ventas válidas: `4.999` (1 cliente del maestro sin compras).
+  - Clientes con ventas válidas: `4.999` (1 cliente del maestro sin compras: `id_cliente=230`).
   - Ingresos totales válidos: **`12.449.274`**.
   - Top 1 cliente: `Cliente_3371` (`ES`) con `6.494`. Sin empates en el corte del Top 10 (`#10 = 5.633`, `#11 = 5.587`).
   - Ventas por país: `CO: 3.243.769` · `ES: 3.107.445` · `AR: 3.055.151` · `MX: 3.042.909`.
-  - Top 5 `[WARN]` (usuarios válidos): líder `1989` (`12`), seguido de **empate de 5 usuarios con `11` warnings** (`511`, `1389`, `2055`, `3000`, `4515`) → se aplica desempate determinista `warn_count DESC, id_cliente ASC` y se documenta explícitamente.
+  - Top 5 `[WARN]` (usuarios válidos): líder `1989` (`12`), seguido de **empate de 6 usuarios con `11` warnings** (`511`, `1389`, `2055`, `3000`, `4515`, `5084`) → se aplica desempate determinista `warn_count DESC, id_cliente ASC` (entran `1989, 511, 1389, 2055, 3000`) y se documenta explícitamente el empate con `4515` y `5084`.
 
 ---
 

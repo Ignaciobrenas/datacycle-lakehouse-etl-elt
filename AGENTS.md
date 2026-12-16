@@ -102,16 +102,16 @@ datacycle-lakehouse-etl-elt/
    - `id_cliente`, `id_pedido`, `importe`, `user` → enteros `int64`.
    - Ordenación siempre determinista con criterio de desempate explícito:
      - Reportes Gold ETL/ELT: `total_ingresos DESC, nombre ASC` (esquema: `nombre,pais,total_ingresos`).
-     - Top 5 `[WARN]`: `warn_count DESC, id_cliente ASC` (documentando el empate de 5 usuarios con 11 warnings).
+     - Top 5 `[WARN]`: `warn_count DESC, id_cliente ASC` (documentando el empate de 6 usuarios con 11 warnings).
 7. **Equivalencia exacta ETL ≡ ELT:** `outputs/reporte_gold_etl.csv` y `outputs/reporte_gold_elt.csv` deben producir exactamente el mismo contenido numérico y orden de filas.
 8. **Cifras golden de referencia (verificadas sobre el dataset original):**
    - `clientes.json`: `5.000` clientes (IDs `100..5099`, países `AR, CO, ES, MX`, 0 nulos, 0 duplicados).
    - `ventas.csv`: `50.000` pedidos (0 nulos, 0 duplicados); **`1.020` ventas huérfanas (`2,04 %`)**; `48.980` ventas válidas.
    - `logs.txt`: `100.000` líneas válidas sintácticamente (`59.934` INFO, `20.076` ERROR, `19.990` WARN); `7.339` de usuarios inexistentes (`1.470` coinciden con ERROR); **`25.945` trazas eliminadas** (`ERROR ∪ usuario inexistente`), `74.055` válidas.
-   - Gold ETL / ELT: `4.999` clientes con ventas válidas (1 cliente sin pedidos), ingresos totales válidos **`12.449.274`**.
+   - Gold ETL / ELT: `4.999` clientes con ventas válidas (1 cliente sin pedidos: `id_cliente=230`), ingresos totales válidos **`12.449.274`** (`2.348` empates de `total_ingresos`, de ahí la obligatoriedad de `nombre ASC`).
    - Top 1 cliente: `Cliente_3371` (`ES`) con `6.494`.
    - Ventas por país: `CO: 3.243.769`, `ES: 3.107.445`, `AR: 3.055.151`, `MX: 3.042.909`.
-   - Top `[WARN]` (usuarios válidos): líder `1989` (`12`), seguido de empate a `11` entre `511, 1389, 2055, 3000, 4515`.
+   - Top `[WARN]` (usuarios válidos): líder `1989` (`12`), seguido de empate a `11` entre **6 usuarios** (`511, 1389, 2055, 3000, 4515, 5084`).
    - *Si un cambio altera alguna cifra golden, detenerse e investigar la causa raíz; nunca ajustar tests para tapar un error.*
 
 ---
